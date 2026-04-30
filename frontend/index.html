@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HF Space Chat</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Hugging Face Space - Multi Model Chat</h1>
+      <p class="subtitle">DeepSeek | GPT3-like | Qwen | Kimi-like</p>
+      <nav class="top-nav">
+        <a href="/signup">Sign up</a>
+        <a href="/signin">Sign in</a>
+        <button id="logoutBtn" type="button">Log out</button>
+      </nav>
+      <p id="userInfo" class="subtitle"></p>
+
+      <section class="card">
+        <label for="modelKey">Choose model</label>
+        <select id="modelKey">
+          <option value="deepseek">DeepSeek</option>
+          <option value="qwen" selected>Qwen</option>
+          <option value="gpt3_like">GPT3-like</option>
+          <option value="kimi_like">Kimi-like</option>
+        </select>
+
+        <label for="modelIdOverride">Model ID override (optional)</label>
+        <input
+          id="modelIdOverride"
+          type="text"
+          placeholder="Example: mistralai/Mistral-7B-Instruct-v0.3"
+        />
+
+        <label for="prompt">Prompt</label>
+        <textarea
+          id="prompt"
+          rows="7"
+          placeholder="Hello, generate a response about..."
+        ></textarea>
+
+        <button id="generateBtn">Generate response</button>
+      </section>
+
+      <section class="card">
+        <h2>Output</h2>
+        <p><strong>Model:</strong> <span id="usedModel">-</span></p>
+        <pre id="result">No response yet.</pre>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
